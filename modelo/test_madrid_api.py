@@ -12,6 +12,8 @@ import main
 
 
 class TestMadridApi(unittest.TestCase):
+    VERCEL_ORIGIN = "https://procurement-intelligence-ai.vercel.app"
+
     @classmethod
     def setUpClass(cls):
         cls.token = secrets.token_urlsafe(32)
@@ -50,6 +52,66 @@ class TestMadridApi(unittest.TestCase):
         self.assertEqual(
             info.json()["modelo_experimental_madrid"]["artifact_sha256"],
             hashlib.sha256(artifact.read_bytes()).hexdigest(),
+        )
+
+    def test_vercel_origin_can_read_health_info_and_predict(self):
+        headers = {"Origin": self.VERCEL_ORIGIN}
+        health = self.client.get("/health", headers=headers)
+        info = self.client.get("/info", headers=headers)
+        record = main.madrid_catalog["records"][100]
+        prediction = self.client.post(
+            "/predict/madrid",
+            headers=headers,
+            json={"descripcion_servicio": record["object_description"]},
+        )
+
+        for response in (health, info, prediction):
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(
+                response.headers.get("access-control-allow-origin"),
+                self.VERCEL_ORIGIN,
+            )
+        self.assertTrue(prediction.json()["estimacion_disponible"])
+        self.assertTrue(prediction.json()["referencias"])
+
+    def test_vercel_preflight_allows_prediction_request_headers(self):
+        response = self.client.options(
+            "/predict/madrid",
+            headers={
+                "Origin": self.VERCEL_ORIGIN,
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.headers.get("access-control-allow-origin"),
+            self.VERCEL_ORIGIN,
+        )
+        self.assertIn("POST", response.headers["access-control-allow-methods"])
+        self.assertIn(
+            "content-type",
+            response.headers["access-control-allow-headers"].casefold(),
+        )
+
+    def test_unlisted_origin_is_not_authorized(self):
+        origin = "https://unautorizado.invalid"
+        response = self.client.get("/info", headers={"Origin": origin})
+        preflight = self.client.options(
+            "/predict/madrid",
+            headers={
+                "Origin": origin,
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+
+        self.assertNotIn("access-control-allow-origin", response.headers)
+        self.assertEqual(preflight.status_code, 400)
+        self.assertNotIn(
+            "access-control-allow-origin",
+            preflight.headers,
         )
 
     def test_madrid_prediction_returns_real_comparables_and_offer_delta(self):

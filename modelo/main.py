@@ -91,11 +91,22 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://web-omega-six-v7c2vgocas.vercel.app"],
+    allow_origins=[
+        "https://web-omega-six-v7c2vgocas.vercel.app",
+        "https://procurement-intelligence-ai.vercel.app",
+    ],
     allow_origin_regex=r"https?://(?:localhost|127\.0\.0\.1)(?::[0-9]+)?",
     allow_credentials=False,
-    allow_methods=["GET", "POST"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=[
+        "Accept",
+        "Authorization",
+        "Content-Type",
+        "Last-Event-ID",
+        "MCP-Protocol-Version",
+        "MCP-Session-Id",
+    ],
+    expose_headers=["MCP-Session-Id"],
 )
 
 
