@@ -1,7 +1,9 @@
+import hashlib
 import json
 import os
 import secrets
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -41,6 +43,13 @@ class TestMadridApi(unittest.TestCase):
         self.assertEqual(
             info.json()["modelo_experimental_madrid"]["model_version"],
             "madrid-comparable-median-v1",
+        )
+        artifact = Path(main.__file__).resolve().parent / (
+            "modelo_madrid_baseline_v1.joblib"
+        )
+        self.assertEqual(
+            info.json()["modelo_experimental_madrid"]["artifact_sha256"],
+            hashlib.sha256(artifact.read_bytes()).hexdigest(),
         )
 
     def test_madrid_prediction_returns_real_comparables_and_offer_delta(self):

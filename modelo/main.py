@@ -1,5 +1,6 @@
-import json
+import hashlib
 import hmac
+import json
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -32,9 +33,13 @@ from pistas import preparar
 MODELO_DIR = Path(__file__).resolve().parent
 pipeline = joblib.load(MODELO_DIR / "modelo.joblib")
 metricas = json.loads((MODELO_DIR / "metricas.json").read_text(encoding="utf-8"))
-madrid_catalog = load_catalog(MODELO_DIR / "modelo_madrid_baseline_v1.joblib")
+madrid_artifact_path = MODELO_DIR / "modelo_madrid_baseline_v1.joblib"
+madrid_catalog = load_catalog(madrid_artifact_path)
 madrid_metadata = {
     **madrid_catalog["metadata"],
+    "artifact_sha256": hashlib.sha256(
+        madrid_artifact_path.read_bytes()
+    ).hexdigest(),
     "limitations": [
         *madrid_catalog["metadata"]["limitations"],
         "La similitud textual no demuestra equivalencia técnica o económica.",
