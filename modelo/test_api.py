@@ -23,7 +23,8 @@ def post_json(path, body):
 
 
 status, health = get_json("/health")
-assert status == 200 and health == {"ok": True}
+assert status == 200 and health["ok"] is True
+assert "madrid-comparable-median-v1" in health["modelos_disponibles"]
 
 status, info = get_json("/info")
 assert status == 200 and "error_modelo_mae_eur" in info

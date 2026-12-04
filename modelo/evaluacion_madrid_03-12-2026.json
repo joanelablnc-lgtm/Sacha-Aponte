@@ -1,0 +1,1047 @@
+{
+  "profile": {
+    "source": "https://datos.madrid.es/dataset/300253-0-contratos-actividad-menores",
+    "extracted_at_utc": "2026-12-03T19:49:39.848287+00:00",
+    "official_source_files": {
+      "2023": {
+        "resource_id": "300253-4-contratos-actividad-menores-csv",
+        "url": "https://datos.madrid.es/dataset/300253-0-contratos-actividad-menores/resource/300253-4-contratos-actividad-menores-csv/download/300253-4-contratos-actividad-menores-csv.csv",
+        "filename": "contratos_menores_2023.csv",
+        "encoding": "cp1252",
+        "sha256": "20cd4b23c00a55d6f77e3a00d222e46484b7bca86c1ed27f552ec4a500f26509",
+        "bytes": 2569745
+      },
+      "2024": {
+        "resource_id": "300253-2-contratos-actividad-menores-csv",
+        "url": "https://datos.madrid.es/dataset/300253-0-contratos-actividad-menores/resource/300253-2-contratos-actividad-menores-csv/download/300253-2-contratos-actividad-menores-csv.csv",
+        "filename": "contratos_menores_2024.csv",
+        "encoding": "cp1252",
+        "sha256": "bead0d9a4ac21eae6fdb9c2200ecdf6934391aca5eebf39ec09f4729281be473",
+        "bytes": 2508051
+      },
+      "2025": {
+        "resource_id": "300253-27-contratos-actividad-menores-csv",
+        "url": "https://datos.madrid.es/dataset/300253-0-contratos-actividad-menores/resource/300253-27-contratos-actividad-menores-csv/download/300253-27-contratos-actividad-menores-csv.csv",
+        "filename": "contratos_menores_2025.csv",
+        "encoding": "cp1252",
+        "sha256": "80c838695081f2f2df8922f5a5105cc6993a9b321dc2bfdd670a48201797bab5",
+        "bytes": 2462311
+      },
+      "2026": {
+        "resource_id": "300253-26-contratos-actividad-menores-csv",
+        "url": "https://datos.madrid.es/dataset/300253-0-contratos-actividad-menores/resource/300253-26-contratos-actividad-menores-csv/download/300253-26-contratos-actividad-menores-csv.csv",
+        "filename": "contratos_menores_2026.csv",
+        "encoding": "cp1252",
+        "sha256": "cc8a4c8f228f2cdfa4c3276c063aa1fa63ae88cce9d7b301c2e7eb9d4334b765",
+        "bytes": 1976008
+      }
+    },
+    "source_file_rows": {
+      "2023": 5755,
+      "2024": 5575,
+      "2025": 4830,
+      "2026": 3776
+    },
+    "source_file_unique_valid_service_rows": {
+      "2023": 3317,
+      "2024": 3276,
+      "2025": 3001,
+      "2026": 2301
+    },
+    "rows_before_deduplication": 19936,
+    "unique_contract_registrations": 19936,
+    "duplicate_registration_rows_removed": 0,
+    "missing_registration_id": 0,
+    "missing_award_date": 0,
+    "missing_or_nonpositive_award_amount": 2,
+    "missing_object_description": 0,
+    "award_date_rows_by_year": {
+      "2021": 10,
+      "2022": 372,
+      "2023": 5719,
+      "2024": 5535,
+      "2025": 4730,
+      "2026": 3570
+    },
+    "award_date_range": {
+      "first": "2021-01-14",
+      "last": "2026-10-29"
+    },
+    "award_date_max_by_source_year": {
+      "2023": "2023-12-28",
+      "2024": "2024-12-26",
+      "2025": "2025-12-29",
+      "2026": "2026-10-29"
+    },
+    "valid_services_by_award_year": {
+      "2021": 4,
+      "2022": 214,
+      "2023": 3313,
+      "2024": 3278,
+      "2025": 2927,
+      "2026": 2159
+    },
+    "contract_type_counts": {
+      "Suministros": 7653,
+      "Servicios": 11897,
+      "Obras": 371,
+      "Otros": 9,
+      "Concesión de Servicios": 2,
+      "Administrativo Especial": 4
+    },
+    "award_currency_counts": {
+      "EUR": 19936
+    },
+    "positive_award_amount_distribution_by_type": {
+      "Administrativo Especial": {
+        "n": 4,
+        "minimum_eur": 4840.0,
+        "median_eur": 14338.5,
+        "mean_eur": 12913.73,
+        "p90_eur": 18105.23,
+        "p95_eur": 18121.57,
+        "maximum_eur": 18137.9,
+        "iqr_outlier_count": 0
+      },
+      "Concesión de Servicios": {
+        "n": 2,
+        "minimum_eur": 6050.0,
+        "median_eur": 11979.0,
+        "mean_eur": 11979.0,
+        "p90_eur": 16722.2,
+        "p95_eur": 17315.1,
+        "maximum_eur": 17908.0,
+        "iqr_outlier_count": 0
+      },
+      "Obras": {
+        "n": 371,
+        "minimum_eur": 600.0,
+        "median_eur": 33492.65,
+        "mean_eur": 30002.72,
+        "p90_eur": 47706.25,
+        "p95_eur": 48139.03,
+        "maximum_eur": 86829.6,
+        "iqr_outlier_count": 0
+      },
+      "Otros": {
+        "n": 9,
+        "minimum_eur": 482.95,
+        "median_eur": 1650.0,
+        "mean_eur": 6649.77,
+        "p90_eur": 17636.0,
+        "p95_eur": 17818.0,
+        "maximum_eur": 18000.0,
+        "iqr_outlier_count": 0
+      },
+      "Servicios": {
+        "n": 11895,
+        "minimum_eur": 28.11,
+        "median_eur": 4840.0,
+        "mean_eur": 7386.39,
+        "p90_eur": 17545.0,
+        "p95_eur": 18029.0,
+        "maximum_eur": 231251.57,
+        "iqr_outlier_count": 17
+      },
+      "Suministros": {
+        "n": 7653,
+        "minimum_eur": 17.23,
+        "median_eur": 3085.5,
+        "mean_eur": 5440.78,
+        "p90_eur": 15648.65,
+        "p95_eur": 17642.13,
+        "maximum_eur": 85334.42,
+        "iqr_outlier_count": 10
+      }
+    },
+    "service_description_groups": {
+      "publicidad_comunicacion_campanas": {
+        "n": 407,
+        "by_award_year": {
+          "2022": 10,
+          "2023": 89,
+          "2024": 91,
+          "2025": 121,
+          "2026": 96
+        },
+        "groups_may_overlap": true
+      },
+      "cultural_artistico": {
+        "n": 4090,
+        "by_award_year": {
+          "2022": 107,
+          "2023": 1073,
+          "2024": 1118,
+          "2025": 1010,
+          "2026": 782
+        },
+        "groups_may_overlap": true
+      },
+      "mantenimiento": {
+        "n": 1419,
+        "by_award_year": {
+          "2022": 21,
+          "2023": 415,
+          "2024": 341,
+          "2025": 343,
+          "2026": 299
+        },
+        "groups_may_overlap": true
+      }
+    },
+    "valid_service_count": 11895,
+    "service_data_dictionary": {
+      "N. DE REGISTRO DE CONTRATO": {
+        "normalized_column": "registration_id",
+        "inferred_type": "texto",
+        "meaning": "Identificador de registro del contrato.",
+        "proposed_use": "Clave única; no usar como predictor.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "N. DE EXPEDIENTE": {
+        "normalized_column": "expediente_raw",
+        "inferred_type": "texto",
+        "meaning": "Identificador textual del expediente.",
+        "proposed_use": "Trazabilidad; no usar como predictor.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "CENTRO - SECCION": {
+        "normalized_column": "center_section",
+        "inferred_type": "texto",
+        "meaning": "Centro o sección municipal.",
+        "proposed_use": "Predictor categórico disponible antes de la adjudicación.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "ORGANO DE CONTRATACION": {
+        "normalized_column": "contracting_body",
+        "inferred_type": "texto",
+        "meaning": "Órgano municipal de contratación.",
+        "proposed_use": "Predictor categórico disponible antes de la adjudicación.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "OBJETO DEL CONTRATO": {
+        "normalized_column": "object_description",
+        "inferred_type": "texto",
+        "meaning": "Descripción del objeto contratado.",
+        "proposed_use": "Predictor textual.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "TIPO DE CONTRATO": {
+        "normalized_column": "contract_type",
+        "inferred_type": "categoría textual",
+        "meaning": "Tipo de contrato publicado.",
+        "proposed_use": "Filtro para separar servicios; no predictor en el modelo de servicios.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "N. DE INVITACIONES CURSADAS": {
+        "normalized_column": "invitation_count",
+        "inferred_type": "entero",
+        "meaning": "Número de invitaciones cursadas.",
+        "proposed_use": "No usado: no necesario para el caso de uso y calidad variable.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.05,
+          "2025": 1.16,
+          "2026": 1.32
+        }
+      },
+      "INVITADOS A PRESENTAR OFERTA": {
+        "normalized_column": "invited_suppliers_raw",
+        "inferred_type": "texto/lista",
+        "meaning": "Relación de invitados a presentar oferta.",
+        "proposed_use": "No usar como predictor; puede contener datos de proveedores.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.05,
+          "2025": 1.16,
+          "2026": 1.32
+        }
+      },
+      "IMPORTE LICITACION IVA INC.": {
+        "normalized_column": "tender_amount_gross_eur",
+        "inferred_type": "decimal EUR con IVA",
+        "meaning": "Importe de licitación con IVA.",
+        "proposed_use": "Excluido: el caso de uso estima antes de fijar presupuesto.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "N. LICITADORES PARTICIPANTES": {
+        "normalized_column": "bidder_count",
+        "inferred_type": "entero",
+        "meaning": "Número final de licitadores participantes.",
+        "proposed_use": "Excluido: conocido durante o después de la licitación.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "NIF ADJUDICATARIO": {
+        "normalized_column": "supplier_tax_id",
+        "inferred_type": "texto",
+        "meaning": "Identificador fiscal del adjudicatario.",
+        "proposed_use": "Excluido: dato del adjudicatario y posterior a la adjudicación.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "RAZON SOCIAL ADJUDICATARIO": {
+        "normalized_column": "supplier_name",
+        "inferred_type": "texto",
+        "meaning": "Razón social del adjudicatario.",
+        "proposed_use": "Excluido: dato posterior a la adjudicación.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "PYME": {
+        "normalized_column": "is_sme",
+        "inferred_type": "categoría textual",
+        "meaning": "Indicador PYME publicado para el adjudicatario.",
+        "proposed_use": "Excluido: dato del adjudicatario.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "IMPORTE ADJUDICACION IVA INC.": {
+        "normalized_column": "award_amount_gross_eur",
+        "inferred_type": "decimal EUR con IVA",
+        "meaning": "Importe de adjudicación con IVA.",
+        "proposed_use": "Objetivo; nunca predictor.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "FECHA DE ADJUDICACION": {
+        "normalized_column": "award_date",
+        "inferred_type": "fecha",
+        "meaning": "Fecha de adjudicación.",
+        "proposed_use": "Solo partición temporal; no predictor porque no se conoce de antemano.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "PLAZO": {
+        "normalized_column": "duration",
+        "inferred_type": "texto",
+        "meaning": "Plazo o duración publicada.",
+        "proposed_use": "Excluido: la documentación consultada no confirma que se conozca antes de adjudicar.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "FECHA DE INSCRIPCION": {
+        "normalized_column": "registration_date",
+        "inferred_type": "fecha",
+        "meaning": "Fecha de inscripción del registro.",
+        "proposed_use": "Excluida: no es una fecha previa a la contratación.",
+        "available_in_source_years": [
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "ORGANISMO_CONTRATANTE": {
+        "normalized_column": "contracting_organization",
+        "inferred_type": "texto",
+        "meaning": "Organismo contratante; aparece en los CSV de 2025 y 2026.",
+        "proposed_use": "Excluido del modelo común: no está en los CSV de 2023 y 2024.",
+        "available_in_source_years": [
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "ORGANISMO_PROMOTOR": {
+        "normalized_column": "promoting_organization",
+        "inferred_type": "texto",
+        "meaning": "Organismo promotor; aparece en los CSV de 2025 y 2026.",
+        "proposed_use": "Excluido del modelo común: no está en los CSV de 2023 y 2024.",
+        "available_in_source_years": [
+          2025,
+          2026
+        ],
+        "null_percent_by_source_year": {
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "official_catalog_note": "El catálogo indica que el importe se actualiza mensualmente por incidencias durante la ejecución; el objetivo es el importe publicado en la extracción, IVA incluido, no necesariamente el importe original de adjudicación.",
+    "structure_documentation_note": "Las páginas oficiales consultadas presentan la descripción del dataset y los ficheros CSV/XLSX, pero no enlazan un diccionario de datos independiente para estas cuatro distribuciones. El diccionario se infiere de los encabezados reales, el formato y la descripción oficial del conjunto."
+  },
+  "quality": {
+    "positive_valid_services": 11895,
+    "source_contract_types": {
+      "Suministros": 7653,
+      "Servicios": 11897,
+      "Obras": 371,
+      "Otros": 9,
+      "Concesión de Servicios": 2,
+      "Administrativo Especial": 4
+    },
+    "valid_services_by_award_year": {
+      "2021": 4,
+      "2022": 214,
+      "2023": 3313,
+      "2024": 3278,
+      "2025": 2927,
+      "2026": 2159
+    },
+    "zero_or_missing_amount_rows_excluded_from_model": 2,
+    "duplicate_registrations_removed": 0,
+    "exact_expediente_overlap_between_periods": {
+      "model_selection_train_vs_validation": 0,
+      "model_selection_train_vs_interval_calibration": 0,
+      "model_selection_train_vs_independent_test": 0,
+      "validation_vs_interval_calibration": 0,
+      "validation_vs_independent_test": 0,
+      "interval_calibration_vs_independent_test": 0
+    },
+    "scientific_notation_expediente_rows_by_period": {
+      "model_selection_train": 557,
+      "validation": 353,
+      "final_fit": 910,
+      "interval_calibration": 0,
+      "independent_test": 5
+    },
+    "unique_registration_id_split": true,
+    "feature_policy": {
+      "target": "award_amount_gross_eur; importe de adjudicación con IVA",
+      "features": [
+        "description",
+        "contracting_body",
+        "center_section"
+      ],
+      "service_type": "El tipo solo filtra contratos de Servicios; es constante y no entra como predictor.",
+      "excluded": [
+        "importe de licitación",
+        "proveedor y NIF",
+        "número de licitadores",
+        "identificadores de contrato y expediente",
+        "fecha de adjudicación como predictor",
+        "plazo, por no confirmarse que sea previo a adjudicar",
+        "organismo contratante/promotor, ausente en 2023 y 2024"
+      ],
+      "cpv_column_found": false,
+      "pre_award_date_found": false
+    },
+    "target_limitation": "El portal informa que el importe se actualiza mensualmente por incidencias de ejecución."
+  },
+  "temporal_evaluation": {
+    "selection_train_years": "2021-2023",
+    "validation_year": 2024,
+    "final_fit_years": "2021-2024",
+    "interval_calibration_year": 2025,
+    "independent_test_year": 2026,
+    "year_2026_is_partial": true,
+    "rows": {
+      "model_selection_train": {
+        "n": 3531,
+        "by_award_year": {
+          "2021": 4,
+          "2022": 214,
+          "2023": 3313
+        }
+      },
+      "validation": {
+        "n": 3278,
+        "by_award_year": {
+          "2024": 3278
+        }
+      },
+      "final_fit": {
+        "n": 6809,
+        "by_award_year": {
+          "2021": 4,
+          "2022": 214,
+          "2023": 3313,
+          "2024": 3278
+        }
+      },
+      "interval_calibration": {
+        "n": 2927,
+        "by_award_year": {
+          "2025": 2927
+        }
+      },
+      "independent_test": {
+        "n": 2159,
+        "by_award_year": {
+          "2026": 2159
+        }
+      }
+    },
+    "ridge_alpha_validation": {
+      "0.1": {
+        "mae_eur": 4528.81,
+        "rmse_eur": 7022.23,
+        "wape_percent": 60.68,
+        "mean_bias_eur": -824.6
+      },
+      "1.0": {
+        "mae_eur": 4118.37,
+        "rmse_eur": 6278.2,
+        "wape_percent": 55.18,
+        "mean_bias_eur": -1902.5
+      },
+      "10.0": {
+        "mae_eur": 4512.5,
+        "rmse_eur": 6687.39,
+        "wape_percent": 60.46,
+        "mean_bias_eur": -2626.19
+      },
+      "100.0": {
+        "mae_eur": 4938.4,
+        "rmse_eur": 7197.51,
+        "wape_percent": 66.17,
+        "mean_bias_eur": -3086.34
+      }
+    },
+    "selected_ridge_alpha": 1.0,
+    "validation_metrics": {
+      "service_median": {
+        "mae_eur": 5308.94,
+        "rmse_eur": 7559.59,
+        "wape_percent": 71.14,
+        "mean_bias_eur": -3228.12
+      },
+      "nearest_description_median": {
+        "mae_eur": 4191.0,
+        "rmse_eur": 6363.21,
+        "wape_percent": 56.16,
+        "mean_bias_eur": -890.06
+      },
+      "ridge": {
+        "mae_eur": 4118.37,
+        "rmse_eur": 6278.2,
+        "wape_percent": 55.18,
+        "mean_bias_eur": -1902.5
+      },
+      "random_forest_svd": {
+        "mae_eur": 4608.67,
+        "rmse_eur": 6661.26,
+        "wape_percent": 61.75,
+        "mean_bias_eur": -2502.15
+      }
+    },
+    "independent_test_metrics": {
+      "service_median": {
+        "mae_eur": 5107.04,
+        "rmse_eur": 8767.63,
+        "wape_percent": 67.24,
+        "mean_bias_eur": -2997.56
+      },
+      "nearest_description_median": {
+        "mae_eur": 4130.55,
+        "rmse_eur": 7522.54,
+        "wape_percent": 54.38,
+        "mean_bias_eur": -705.83
+      },
+      "ridge": {
+        "mae_eur": 4091.89,
+        "rmse_eur": 7194.16,
+        "wape_percent": 53.87,
+        "mean_bias_eur": -1678.01
+      },
+      "random_forest_svd": {
+        "mae_eur": 4549.79,
+        "rmse_eur": 8152.35,
+        "wape_percent": 59.9,
+        "mean_bias_eur": -2511.73
+      }
+    },
+    "comparable_baseline_coverage": {
+      "validation_2024": {
+        "global_service_median_eur": 4235.0,
+        "similarity_threshold": 0.1,
+        "minimum_comparable_neighbors": 3,
+        "maximum_neighbors": 10,
+        "queries_with_comparable_text_coverage": 3275,
+        "query_count": 3278
+      },
+      "calibration_2025": {
+        "global_service_median_eur": 4598.0,
+        "similarity_threshold": 0.1,
+        "minimum_comparable_neighbors": 3,
+        "maximum_neighbors": 10,
+        "queries_with_comparable_text_coverage": 2927,
+        "query_count": 2927
+      },
+      "independent_test_2026": {
+        "global_service_median_eur": 4598.0,
+        "similarity_threshold": 0.1,
+        "minimum_comparable_neighbors": 3,
+        "maximum_neighbors": 10,
+        "queries_with_comparable_text_coverage": 2159,
+        "query_count": 2159
+      }
+    },
+    "best_baseline_validation": "nearest_description_median",
+    "best_baseline_test": "nearest_description_median",
+    "best_ml_validation": "ridge",
+    "selected_by_validation_only": "ridge",
+    "selected_ml_beats_best_baseline_validation": true,
+    "selected_ml_beats_best_baseline_test": true,
+    "selected_ml_mae_improvement_percent_vs_baseline": {
+      "validation_2024": 1.73,
+      "test_2026": 0.94
+    },
+    "ridge_mae_improvement_over_comparable_baseline_eur": 38.66,
+    "ridge_paired_mae_comparison_vs_comparable_baseline": {
+      "mean_mae_improvement_eur_positive_favors_model": 38.65,
+      "paired_bootstrap_95_percent_interval_eur": [
+        -109.33,
+        178.34
+      ],
+      "bootstrap_repetitions": 1000,
+      "limitation": "La diferencia cuantifica ventaja estadística en MAE; no implica por sí sola utilidad operativa."
+    },
+    "recommended_product_method": "nearest_description_median",
+    "product_recommendation_reason": "Se recomienda el baseline de comparables por simplicidad: Ridge reduce el MAE de test en 38.66 EUR (0.94%), pero su WAPE y sesgo siguen siendo altos y no se ha demostrado una utilidad operativa suficiente para justificar reemplazarlo.",
+    "prediction_interval_evaluation": {
+      "service_median": {
+        "calibration_year": 2025,
+        "independent_test_year": 2026,
+        "nominal_marginal_coverage_percent": 90.0,
+        "calibration_rows": 2927,
+        "absolute_error_quantile_eur": 12947.0,
+        "test_empirical_coverage_percent": 90.0,
+        "test_mean_interval_width_eur": 17545.0,
+        "limitation": "Banda marginal calibrada con errores absolutos de 2025; no es un intervalo condicional individual y su cobertura empírica de 2026 debe mostrarse junto a la estimación."
+      },
+      "nearest_description_median": {
+        "calibration_year": 2025,
+        "independent_test_year": 2026,
+        "nominal_marginal_coverage_percent": 90.0,
+        "calibration_rows": 2927,
+        "absolute_error_quantile_eur": 10453.5,
+        "test_empirical_coverage_percent": 90.55,
+        "test_mean_interval_width_eur": 16403.5,
+        "limitation": "Banda marginal calibrada con errores absolutos de 2025; no es un intervalo condicional individual y su cobertura empírica de 2026 debe mostrarse junto a la estimación."
+      },
+      "ridge": {
+        "calibration_year": 2025,
+        "independent_test_year": 2026,
+        "nominal_marginal_coverage_percent": 90.0,
+        "calibration_rows": 2927,
+        "absolute_error_quantile_eur": 9784.92,
+        "test_empirical_coverage_percent": 89.95,
+        "test_mean_interval_width_eur": 15093.75,
+        "limitation": "Banda marginal calibrada con errores absolutos de 2025; no es un intervalo condicional individual y su cobertura empírica de 2026 debe mostrarse junto a la estimación."
+      },
+      "random_forest_svd": {
+        "calibration_year": 2025,
+        "independent_test_year": 2026,
+        "nominal_marginal_coverage_percent": 90.0,
+        "calibration_rows": 2927,
+        "absolute_error_quantile_eur": 10626.72,
+        "test_empirical_coverage_percent": 89.35,
+        "test_mean_interval_width_eur": 15688.58,
+        "limitation": "Banda marginal calibrada con errores absolutos de 2025; no es un intervalo condicional individual y su cobertura empírica de 2026 debe mostrarse junto a la estimación."
+      }
+    },
+    "errors_by_service_description_and_amount_group": {
+      "service_description_groups": {
+        "publicidad_comunicacion_campanas": {
+          "n": 96,
+          "overlaps_other_groups": true,
+          "models": {
+            "service_median": {
+              "mae_eur": 9631.46,
+              "rmse_eur": 24808.8,
+              "wape_percent": 72.49,
+              "mean_bias_eur": -8688.38
+            },
+            "nearest_description_median": {
+              "mae_eur": 6534.28,
+              "rmse_eur": 20586.83,
+              "wape_percent": 49.18,
+              "mean_bias_eur": -986.38
+            },
+            "ridge": {
+              "mae_eur": 7248.14,
+              "rmse_eur": 19201.68,
+              "wape_percent": 54.55,
+              "mean_bias_eur": -3897.43
+            },
+            "random_forest_svd": {
+              "mae_eur": 8379.12,
+              "rmse_eur": 23797.3,
+              "wape_percent": 63.07,
+              "mean_bias_eur": -6754.17
+            }
+          }
+        },
+        "cultural_artistico": {
+          "n": 782,
+          "overlaps_other_groups": true,
+          "models": {
+            "service_median": {
+              "mae_eur": 3908.31,
+              "rmse_eur": 5396.35,
+              "wape_percent": 65.36,
+              "mean_bias_eur": -1381.63
+            },
+            "nearest_description_median": {
+              "mae_eur": 3191.69,
+              "rmse_eur": 4678.11,
+              "wape_percent": 53.38,
+              "mean_bias_eur": -739.66
+            },
+            "ridge": {
+              "mae_eur": 3158.34,
+              "rmse_eur": 4656.53,
+              "wape_percent": 52.82,
+              "mean_bias_eur": -906.68
+            },
+            "random_forest_svd": {
+              "mae_eur": 3515.48,
+              "rmse_eur": 4941.29,
+              "wape_percent": 58.79,
+              "mean_bias_eur": -1386.34
+            }
+          }
+        },
+        "mantenimiento": {
+          "n": 299,
+          "overlaps_other_groups": true,
+          "models": {
+            "service_median": {
+              "mae_eur": 5154.65,
+              "rmse_eur": 6873.83,
+              "wape_percent": 67.6,
+              "mean_bias_eur": -3027.49
+            },
+            "nearest_description_median": {
+              "mae_eur": 4494.66,
+              "rmse_eur": 6266.31,
+              "wape_percent": 58.94,
+              "mean_bias_eur": -950.38
+            },
+            "ridge": {
+              "mae_eur": 4481.73,
+              "rmse_eur": 6118.1,
+              "wape_percent": 58.77,
+              "mean_bias_eur": -1924.69
+            },
+            "random_forest_svd": {
+              "mae_eur": 4780.75,
+              "rmse_eur": 6288.1,
+              "wape_percent": 62.69,
+              "mean_bias_eur": -2459.56
+            }
+          }
+        },
+        "other_or_unclassified": {
+          "n": 1097,
+          "overlaps_other_groups": false,
+          "models": {
+            "service_median": {
+              "mae_eur": 5661.52,
+              "rmse_eur": 8406.21,
+              "wape_percent": 67.25,
+              "mean_bias_eur": -3821.14
+            },
+            "nearest_description_median": {
+              "mae_eur": 4515.16,
+              "rmse_eur": 7228.08,
+              "wape_percent": 53.63,
+              "mean_bias_eur": -476.5
+            },
+            "ridge": {
+              "mae_eur": 4475.33,
+              "rmse_eur": 6967.48,
+              "wape_percent": 53.16,
+              "mean_bias_eur": -1967.45
+            },
+            "random_forest_svd": {
+              "mae_eur": 4952.28,
+              "rmse_eur": 7589.44,
+              "wape_percent": 58.82,
+              "mean_bias_eur": -3012.92
+            }
+          }
+        }
+      },
+      "target_amount_bands": {
+        "<1000": {
+          "n": 173,
+          "models": {
+            "service_median": {
+              "mae_eur": 3977.27,
+              "rmse_eur": 3984.25,
+              "wape_percent": 640.74,
+              "mean_bias_eur": 3977.27
+            },
+            "nearest_description_median": {
+              "mae_eur": 3828.66,
+              "rmse_eur": 5330.77,
+              "wape_percent": 616.8,
+              "mean_bias_eur": 3816.83
+            },
+            "ridge": {
+              "mae_eur": 2314.31,
+              "rmse_eur": 3077.89,
+              "wape_percent": 372.84,
+              "mean_bias_eur": 2311.93
+            },
+            "random_forest_svd": {
+              "mae_eur": 3558.28,
+              "rmse_eur": 4051.41,
+              "wape_percent": 573.24,
+              "mean_bias_eur": 3558.28
+            }
+          }
+        },
+        "1000-5000": {
+          "n": 876,
+          "models": {
+            "service_median": {
+              "mae_eur": 1826.65,
+              "rmse_eur": 2084.12,
+              "wape_percent": 65.32,
+              "mean_bias_eur": 1801.46
+            },
+            "nearest_description_median": {
+              "mae_eur": 2816.74,
+              "rmse_eur": 4391.69,
+              "wape_percent": 100.72,
+              "mean_bias_eur": 2184.07
+            },
+            "ridge": {
+              "mae_eur": 2108.42,
+              "rmse_eur": 3142.6,
+              "wape_percent": 75.39,
+              "mean_bias_eur": 1489.88
+            },
+            "random_forest_svd": {
+              "mae_eur": 1887.41,
+              "rmse_eur": 2510.27,
+              "wape_percent": 67.49,
+              "mean_bias_eur": 1523.58
+            }
+          }
+        },
+        "5000-15000": {
+          "n": 720,
+          "models": {
+            "service_median": {
+              "mae_eur": 4738.12,
+              "rmse_eur": 5652.36,
+              "wape_percent": 50.75,
+              "mean_bias_eur": -4738.12
+            },
+            "nearest_description_median": {
+              "mae_eur": 3913.61,
+              "rmse_eur": 4920.63,
+              "wape_percent": 41.92,
+              "mean_bias_eur": -1607.77
+            },
+            "ridge": {
+              "mae_eur": 4039.89,
+              "rmse_eur": 5100.42,
+              "wape_percent": 43.27,
+              "mean_bias_eur": -2604.79
+            },
+            "random_forest_svd": {
+              "mae_eur": 4241.02,
+              "rmse_eur": 5149.3,
+              "wape_percent": 45.43,
+              "mean_bias_eur": -3989.67
+            }
+          }
+        },
+        ">15000": {
+          "n": 390,
+          "models": {
+            "service_median": {
+              "mae_eur": 13657.53,
+              "rmse_eur": 18702.15,
+              "wape_percent": 74.81,
+              "mean_bias_eur": -13657.53
+            },
+            "nearest_description_median": {
+              "mae_eur": 7615.96,
+              "rmse_eur": 14582.24,
+              "wape_percent": 41.72,
+              "mean_bias_eur": -7538.09
+            },
+            "ridge": {
+              "mae_eur": 9431.59,
+              "rmse_eur": 14563.8,
+              "wape_percent": 51.66,
+              "mean_bias_eur": -8852.47
+            },
+            "random_forest_svd": {
+              "mae_eur": 11539.77,
+              "rmse_eur": 17249.16,
+              "wape_percent": 63.21,
+              "mean_bias_eur": -11539.77
+            }
+          }
+        }
+      }
+    },
+    "selection_policy": "Se selecciona por MAE de validación 2024. El test 2026 no se usa para ajustar hiperparámetros; solo comprueba si el candidato seleccionado mantiene ventaja frente al mejor baseline. La recomendación de producto también considera el tamaño absoluto de la mejora, sesgo, WAPE e incertidumbre."
+  }
+}

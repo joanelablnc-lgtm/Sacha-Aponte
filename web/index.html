@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f4f6fa">
     <meta
       name="description"
-      content="Procurement Intelligence AI: una propuesta para comparar cotizaciones con servicios similares y detectar posibles desviaciones."
+      content="Estado de validación de datos, modelo y API de Procurement Intelligence AI."
     >
     <title>Procurement Intelligence AI — Compras con contexto</title>
     <style>
@@ -317,34 +317,141 @@
         font-weight: 800;
       }
 
-      .prediction-form {
+      .health-check {
         display: grid;
+        justify-items: start;
         gap: 10px;
+        margin-top: 20px;
       }
 
-      .prediction-form label {
-        display: grid;
-        gap: 5px;
+      .health-check .button:disabled {
+        cursor: wait;
+        opacity: 0.7;
+      }
+
+      .health-status {
+        min-height: 24px;
+        margin: 0;
         color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .health-status[data-state="ok"] {
+        color: #17603a;
+      }
+
+      .health-status[data-state="error"] {
+        color: #9e2f2f;
+      }
+
+      .form-label {
+        display: block;
+        margin: 0 0 6px;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .form-field {
+        width: 100%;
+        margin-bottom: 16px;
+        padding: 11px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: white;
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.88rem;
+      }
+
+      textarea.form-field {
+        min-height: 124px;
+        resize: vertical;
+      }
+
+      .form-hint,
+      .form-status {
+        margin: -8px 0 14px;
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      .form-status[data-state="error"] {
+        color: #9e2f2f;
+      }
+
+      .form-status[data-state="ok"] {
+        color: #17603a;
+      }
+
+      .estimate-result {
+        display: none;
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+
+      .estimate-result[data-visible="true"] {
+        display: block;
+      }
+
+      .estimate-amount {
+        display: block;
+        margin: 3px 0 12px;
+        color: var(--blue-dark);
+        font-size: clamp(1.7rem, 5vw, 2.2rem);
+        font-weight: 750;
+        letter-spacing: -0.04em;
+      }
+
+      .estimate-result p {
+        margin-bottom: 9px;
+        font-size: 0.82rem;
+      }
+
+      .estimate-warnings {
+        margin: 12px 0;
+        padding-left: 20px;
+        color: #704d18;
         font-size: 0.78rem;
       }
 
-      .prediction-form input {
-        min-height: 42px;
-        width: 100%;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 8px 10px;
-        color: var(--ink);
-        background: white;
+      .references {
+        display: grid;
+        gap: 10px;
+        margin-top: 14px;
       }
 
-      .prediction-result {
-        min-height: 24px;
-        margin: 0;
-        color: var(--blue-dark);
-        font-size: 0.82rem;
+      .reference {
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: #fbfcfe;
+        font-size: 0.76rem;
+      }
+
+      .reference p {
+        margin: 0 0 4px;
+        color: var(--muted);
+      }
+
+      .reference a {
+        color: var(--blue);
         font-weight: 700;
+      }
+
+      .estimate-disclaimer {
+        margin-top: 16px !important;
+        padding: 11px;
+        border-radius: 8px;
+        background: #fff5e3;
+        color: #704d18;
+        font-weight: 700;
+      }
+
+      .model-limit {
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 0.78rem;
       }
 
       .section {
@@ -496,6 +603,10 @@
           display: none;
         }
 
+        .preview-wrap {
+          padding-left: 0;
+        }
+
         .hero {
           padding-block: 55px 64px;
         }
@@ -547,6 +658,7 @@
         <span>PROCUREMENT<br>INTELLIGENCE AI</span>
       </a>
       <nav class="nav" aria-label="Navegación principal">
+        <a href="#estado">Estimar</a>
         <a href="#como-funciona">Cómo funciona</a>
         <a href="#datos">Datos y privacidad</a>
       </nav>
@@ -555,42 +667,87 @@
     <main>
       <section class="shell hero" aria-labelledby="hero-title">
         <div>
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Proyecto en desarrollo</p>
-          <h1 id="hero-title">Cada cotización, <span>con más contexto.</span></h1>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Modelo experimental</p>
+          <h1 id="hero-title">Costes orientativos con <span>contratos reales.</span></h1>
           <p class="hero-copy">
-            Una propuesta de inteligencia para comparar nuevas cotizaciones con servicios similares,
-            estimar costes esperados y señalar posibles desviaciones.
+            Describe un servicio y consulta la mediana de contratos menores comparables publicados
+            por el Ayuntamiento de Madrid. La estimación no sirve para adjudicar automáticamente.
           </p>
           <div class="actions">
-            <a class="button" href="#como-funciona">Descubre la propuesta</a>
-            <a class="text-link" href="#datos">Cómo se protegen los datos <span aria-hidden="true">→</span></a>
+            <a class="button" href="#estado">Estimar coste</a>
+            <a class="text-link" href="#datos">Datos y privacidad <span aria-hidden="true">→</span></a>
           </div>
         </div>
 
-        <div class="preview-wrap" aria-label="Vista conceptual del análisis de una cotización">
+        <div class="preview-wrap" id="estado" aria-label="Estado actual de datos y servicios">
           <div class="preview">
             <div class="preview-head">
-              <p class="preview-title">Análisis de cotización</p>
-              <span class="preview-label">Modelo publicado</span>
+              <p class="preview-title">Estimar coste de un servicio</p>
+              <span class="preview-label">Experimental</span>
             </div>
             <div class="preview-body">
-              <form class="prediction-form" id="prediction-form">
-                <label>Cantidad
-                  <input name="cantidad" type="number" min="1" max="100000" value="14" required>
+              <form id="estimate-form">
+                <label class="form-label" for="service-description">
+                  Descripción del servicio
                 </label>
-                <label>Proveedor
-                  <input name="proveedor" value="Proveedor Este" maxlength="100" required>
+                <textarea
+                  class="form-field"
+                  id="service-description"
+                  name="descripcion_servicio"
+                  minlength="12"
+                  maxlength="2000"
+                  placeholder="Describe el alcance y las características del servicio."
+                  required
+                ></textarea>
+                <label class="form-label" for="offer-eur">
+                  Oferta recibida en euros (opcional)
                 </label>
-                <label>Categoría
-                  <input name="categoria" value="Servicios" maxlength="100" required>
-                </label>
-                <label>Estado
-                  <input name="estado" value="Pendiente" maxlength="100" required>
-                </label>
-                <button class="button" type="submit">Predecir importe</button>
-                <p class="prediction-result" id="prediction-result" role="status"></p>
+                <input
+                  class="form-field"
+                  id="offer-eur"
+                  name="oferta_eur"
+                  type="number"
+                  min="0"
+                  max="100000000"
+                  step="0.01"
+                  inputmode="decimal"
+                  placeholder="Importe IVA incluido"
+                >
+                <p class="form-hint">
+                  La oferta solo se compara con la estimación; no se usa para calcularla.
+                </p>
+                <button class="button" id="estimate-button" type="submit">
+                  Estimar coste
+                </button>
+                <p class="form-status" id="api-status" role="status" aria-live="polite">
+                  Comprobando disponibilidad del modelo…
+                </p>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
               </form>
-              <div class="preview-foot"><span aria-hidden="true">i</span>Predicción orientativa; no sustituye el criterio de Compras.</div>
+              <section
+                class="estimate-result"
+                id="estimate-result"
+                aria-live="polite"
+                data-visible="false"
+              >
+                <p id="estimate-state"></p>
+                <span class="estimate-amount" id="estimate-amount"></span>
+                <div class="metric-list" id="estimate-metrics"></div>
+                <p id="offer-comparison"></p>
+                <p id="estimate-reason"></p>
+                <ul class="estimate-warnings" id="estimate-warnings"></ul>
+                <div class="references" id="references"></div>
+                <p class="estimate-disclaimer">
+                  MODELO EXPERIMENTAL — NO APTO PARA ADJUDICACIÓN AUTOMÁTICA.
+                </p>
+              </section>
+              <div class="health-check">
+                <p class="model-limit" id="model-info">
+                  La interfaz muestra estimaciones únicamente cuando el API devuelve suficientes
+                  contratos históricos comparables. La similitud textual no demuestra equivalencia
+                  técnica ni económica: revisa las referencias antes de usar el resultado.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -599,25 +756,25 @@
       <section class="section section-white" id="como-funciona" aria-labelledby="steps-title">
         <div class="shell">
           <div class="section-heading">
-            <p class="eyebrow">La idea</p>
-            <h2 id="steps-title">De una cotización a una decisión informada.</h2>
-            <p>El objetivo es aportar referencias útiles al equipo de Compras, sin sustituir su criterio.</p>
+            <p class="eyebrow">Cómo funciona</p>
+            <h2 id="steps-title">Una referencia, no una decisión automática.</h2>
+            <p>El resultado se apoya en adjudicaciones históricas públicas y en una evaluación temporal.</p>
           </div>
           <div class="steps">
             <article class="step">
               <span class="step-number">01</span>
-              <h3>Encontrar servicios comparables</h3>
-              <p>Identificar operaciones históricas que puedan servir de referencia para la nueva cotización.</p>
+              <h3>Describe el servicio</h3>
+              <p>El modelo usa el texto del objeto del contrato; no infiere horas, unidades ni duración.</p>
             </article>
             <article class="step">
               <span class="step-number">02</span>
-              <h3>Estimar un coste esperado</h3>
-              <p>Construir una estimación a partir de los datos disponibles y de sus características.</p>
+              <h3>Consulta comparables</h3>
+              <p>TF-IDF y similitud coseno buscan hasta diez adjudicaciones con texto parecido.</p>
             </article>
             <article class="step">
               <span class="step-number">03</span>
-              <h3>Revisar posibles desviaciones</h3>
-              <p>Señalar diferencias para que el equipo pueda analizarlas antes de tomar una decisión.</p>
+              <h3>Revisa el resultado</h3>
+              <p>Se muestra la mediana de importes históricos, su error de prueba y sus limitaciones.</p>
             </article>
           </div>
         </div>
@@ -628,15 +785,15 @@
           <div class="trust-panel">
             <div>
               <p class="eyebrow" style="color: var(--blue-soft)">Uso responsable</p>
-              <h2 id="data-title">Los datos corporativos, bajo control.</h2>
-              <p>La privacidad forma parte del diseño desde el primer paso.</p>
+              <h2 id="data-title">Datos públicos, alcance limitado.</h2>
+              <p>La estimación es orientativa y procede de contratos menores del Ayuntamiento de Madrid.</p>
             </div>
             <div class="trust-note">
-              <strong>Sin datos reales conectados</strong>
+              <strong>Dataset oficial de contratos menores</strong>
               <p>
-                La fuente prevista es el histórico de facturación de servicios Carrefour 2025.
-                Mientras no haya autorización, el desarrollo y las demostraciones deberán utilizar
-                únicamente datos sintéticos, claramente identificados. No subas información corporativa aquí.
+                Fuente: <a href="https://datos.madrid.es/dataset/300253-0-contratos-actividad-menores" target="_blank" rel="noreferrer">datos.madrid.es</a>.
+                El servicio no solicita credenciales ni datos corporativos. Las referencias provienen del
+                artefacto histórico local del modelo; el estado de sincronización de Supabase no se presupone.
               </p>
             </div>
           </div>
@@ -646,39 +803,203 @@
 
     <footer class="shell footer">
       <p>Procurement Intelligence AI · Proyecto académico en desarrollo</p>
-      <p>Estimaciones orientativas; la decisión final corresponde a Compras.</p>
+      <p>Estimación estadística experimental; no sustituye un análisis de mercado.</p>
     </footer>
     <script>
-      const form = document.querySelector("#prediction-form");
-      const result = document.querySelector("#prediction-result");
-      const API_URL = "https://sacha-aponte-modelo.onrender.com";
+      const defaultApiBase = "https://sacha-aponte-modelo.onrender.com";
+      const apiBase = new URLSearchParams(window.location.search).get("api") || defaultApiBase;
+      let apiHost;
+      try {
+        apiHost = new URL(apiBase).host;
+      } catch {
+        apiHost = "URL del API inválida";
+      }
+      const estimateForm = document.querySelector("#estimate-form");
+      const estimateButton = document.querySelector("#estimate-button");
+      const apiStatus = document.querySelector("#api-status");
+      const formStatus = document.querySelector("#form-status");
+      const resultPanel = document.querySelector("#estimate-result");
+      const money = new Intl.NumberFormat("es-ES", {
+        style: "currency",
+        currency: "EUR",
+        maximumFractionDigits: 2
+      });
+      const number = new Intl.NumberFormat("es-ES", {
+        maximumFractionDigits: 2
+      });
 
-      form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        result.textContent = "Despertando el modelo, puede tardar un minuto...";
-        const data = new FormData(form);
-        const body = {
-          cantidad: Number(data.get("cantidad")),
-          proveedor: data.get("proveedor"),
-          categoria: data.get("categoria"),
-          estado: data.get("estado")
-        };
+      function setStatus(element, message, state) {
+        element.textContent = message;
+        element.dataset.state = state || "";
+      }
 
+      function appendMetric(label, value) {
+        const row = document.createElement("div");
+        row.className = "metric";
+        const name = document.createElement("span");
+        name.textContent = label;
+        const result = document.createElement("strong");
+        result.textContent = value;
+        row.append(name, result);
+        document.querySelector("#estimate-metrics").append(row);
+      }
+
+      function renderReferences(references) {
+        const container = document.querySelector("#references");
+        container.replaceChildren();
+        if (!references.length) {
+          const note = document.createElement("p");
+          note.textContent = "No hay referencias históricas suficientes para mostrar.";
+          container.append(note);
+          return;
+        }
+
+        const heading = document.createElement("strong");
+        heading.textContent = `Contratos comparables utilizados (${references.length})`;
+        container.append(heading);
+        for (const reference of references) {
+          const card = document.createElement("article");
+          card.className = "reference";
+          const description = document.createElement("p");
+          description.textContent = reference.descripcion;
+          const details = document.createElement("p");
+          details.textContent =
+            `${reference.fecha_adjudicacion || "Fecha no disponible"} · ` +
+            `${money.format(reference.importe_adjudicado_eur_iva_incluido)} · ` +
+            `similitud ${reference.similitud}`;
+          card.append(description, details);
+          if (reference.fuente) {
+            const source = document.createElement("a");
+            source.href = reference.fuente;
+            source.target = "_blank";
+            source.rel = "noreferrer";
+            source.textContent = `Fuente · ${reference.registration_id}`;
+            card.append(source);
+          }
+          container.append(card);
+        }
+      }
+
+      function showResult(result) {
+        const available = result.estimacion_disponible === true;
+        resultPanel.dataset.visible = "true";
+        document.querySelector("#estimate-state").textContent = available
+          ? "Estimación orientativa (IVA incluido)"
+          : "No se puede respaldar una estimación";
+        document.querySelector("#estimate-amount").textContent = available
+          ? money.format(result.importe_estimado_eur_iva_incluido)
+          : "Sin estimación";
+        document.querySelector("#estimate-metrics").replaceChildren();
+        appendMetric("Contratos comparables", String(result.numero_comparables));
+        if (result.metricas_historicas) {
+          const metrics = result.metricas_historicas;
+          appendMetric(
+            `MAE histórico (${metrics.periodo_test || "prueba independiente"})`,
+            money.format(metrics.mae_eur)
+          );
+          appendMetric("RMSE", money.format(metrics.rmse_eur));
+          appendMetric("WAPE", `${number.format(metrics.wape_percent)} %`);
+        }
+        if (result.banda_marginal_eur) {
+          appendMetric(
+            "Rango marginal evaluado",
+            `${money.format(result.banda_marginal_eur.inferior)} – ` +
+            `${money.format(result.banda_marginal_eur.superior)}`
+          );
+        }
+        const comparison = result.comparacion_oferta;
+        document.querySelector("#offer-comparison").textContent = comparison
+          ? `Desviación de la oferta: ${money.format(comparison.desviacion_eur)} ` +
+            `(${number.format(comparison.desviacion_percent)} % respecto a la estimación).`
+          : "";
+        document.querySelector("#estimate-reason").textContent = result.motivo || "";
+        const warnings = document.querySelector("#estimate-warnings");
+        warnings.replaceChildren();
+        for (const warning of result.advertencias || []) {
+          const item = document.createElement("li");
+          item.textContent = warning;
+          warnings.append(item);
+        }
+        renderReferences(result.referencias || []);
+      }
+
+      async function loadModelInfo() {
         try {
-          const response = await fetch(`${API_URL}/predict`, {
+          const response = await fetch(`${apiBase}/info`, { cache: "no-store" });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const info = await response.json();
+          const model = info.modelo_experimental_madrid;
+          if (!model || model.model_version !== "madrid-comparable-median-v1") {
+            throw new Error("Render no informa del modelo experimental esperado.");
+          }
+          apiStatus.textContent = `API disponible · ${model.model_version}`;
+          apiStatus.dataset.state = "ok";
+          document.querySelector("#model-info").textContent =
+            `${model.training_records} contratos de servicios en entrenamiento ` +
+            `(${model.training_award_years}). Datos oficiales extraídos el ` +
+            `${new Date(model.source_extracted_at_utc).toLocaleDateString("es-ES")}.`;
+        } catch (error) {
+          setStatus(
+            apiStatus,
+            `No se pudo verificar ${apiHost}: ${error.message}`,
+            "error"
+          );
+        }
+      }
+
+      estimateForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        resultPanel.dataset.visible = "false";
+        estimateButton.disabled = true;
+        setStatus(formStatus, "Consultando contratos comparables y el modelo…", "");
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 60000);
+        const payload = {
+          descripcion_servicio: estimateForm.elements.descripcion_servicio.value.trim()
+        };
+        const offer = estimateForm.elements.oferta_eur.value;
+        if (offer !== "") {
+          payload.oferta_eur = Number(offer);
+        }
+        try {
+          const response = await fetch(`${apiBase}/predict/madrid`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body)
+            body: JSON.stringify(payload),
+            cache: "no-store",
+            signal: controller.signal
           });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const prediction = await response.json();
-          result.textContent =
-            `Estimación: ${prediction.prediccion_eur.toLocaleString("es-ES")} EUR · ` +
-            `error medio: ${prediction.error_medio_eur.toLocaleString("es-ES")} EUR`;
+          const body = await response.json();
+          if (!response.ok) {
+            const detail = typeof body.detail === "string"
+              ? body.detail
+              : Array.isArray(body.detail)
+                ? body.detail.map((item) => item.msg).join(" ")
+                : `${apiHost} respondió HTTP ${response.status}.`;
+            throw new Error(detail);
+          }
+          showResult(body);
+          setStatus(
+            formStatus,
+            body.estimacion_disponible
+              ? `Estimación recibida directamente de ${apiHost}.`
+              : `${apiHost} no encontró comparables suficientes; no se emite importe.`,
+            body.estimacion_disponible ? "ok" : "error"
+          );
         } catch (error) {
-          result.textContent = "No se pudo consultar el modelo. Comprueba la conexión e inténtalo de nuevo.";
+          const message = error.name === "AbortError"
+            ? "La consulta superó el límite de 60 segundos."
+            : error.message || "No se pudo consultar el modelo.";
+          setStatus(formStatus, message, "error");
+        } finally {
+          window.clearTimeout(timeout);
+          estimateButton.disabled = false;
         }
       });
+
+      loadModelInfo();
     </script>
   </body>
 </html>
