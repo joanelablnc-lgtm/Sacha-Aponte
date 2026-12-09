@@ -175,6 +175,16 @@ class TestMadridApi(unittest.TestCase):
         response = self.client.get("/mcp")
 
         self.assertEqual(response.status_code, 401)
+        self.assertEqual(response.json(), {"error": "Falta el token"})
+
+    def test_wrong_mcp_token_is_rejected(self):
+        response = self.client.get(
+            "/mcp",
+            headers={"Authorization": "Bearer token-que-no-es"},
+        )
+
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(response.json(), {"error": "Token incorrecto"})
 
     def test_authenticated_mcp_tools_call_returns_a_real_estimate(self):
         headers = {
