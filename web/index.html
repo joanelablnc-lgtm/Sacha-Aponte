@@ -383,6 +383,25 @@
         color: #17603a;
       }
 
+      .agent-panel {
+        max-width: 720px;
+        margin-inline: auto;
+      }
+
+      .agent-thread {
+        margin-block: 0 1rem;
+        padding-inline-start: 1.5rem;
+        overflow-wrap: anywhere;
+      }
+
+      .agent-thread li + li {
+        margin-top: 0.75rem;
+      }
+
+      .agent-thread li {
+        white-space: pre-line;
+      }
+
       .estimate-result {
         display: none;
         margin-top: 20px;
@@ -659,6 +678,7 @@
       </a>
       <nav class="nav" aria-label="Navegación principal">
         <a href="#estado">Estimar</a>
+        <a href="#agente">Agente</a>
         <a href="#como-funciona">Cómo funciona</a>
         <a href="#datos">Datos y privacidad</a>
       </nav>
@@ -777,6 +797,24 @@
               <p>Se muestra la mediana de importes históricos, su error de prueba y sus limitaciones.</p>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="agente" aria-labelledby="agent-title">
+        <div class="shell agent-panel">
+          <div class="section-heading">
+            <h2 id="agent-title">Pregunta al agente</h2>
+            <p>Describe un servicio para estimar su coste, buscar opciones de menor importe y encontrar empresas que hayan prestado servicios similares.</p>
+          </div>
+          <ol class="agent-thread" id="agent-thread" aria-label="Conversación" aria-live="polite"></ol>
+          <form id="agent-form">
+            <label class="form-label" for="agent-question">Tu pregunta</label>
+            <textarea class="form-field" id="agent-question" name="descripcion_servicio" rows="3"
+              maxlength="500" required
+              placeholder="¿Cuánto podría costar el mantenimiento preventivo de climatización?"></textarea>
+            <button type="submit" class="button" id="agent-button">Preguntar</button>
+            <p class="form-status" id="agent-status" role="status"></p>
+          </form>
         </div>
       </section>
 
@@ -996,6 +1034,156 @@
         } finally {
           window.clearTimeout(timeout);
           estimateButton.disabled = false;
+        }
+      });
+
+      const agentEndpoint = "https://ikedmkwmkqwkgsnthvre.supabase.co/functions/v1/agente-web";
+      const agentForm = document.querySelector("#agent-form");
+      const agentButton = document.querySelector("#agent-button");
+      const agentStatus = document.querySelector("#agent-status");
+      const agentThread = document.querySelector("#agent-thread");
+      let lastAgentEstimate = null;
+      let productionContext = false;
+
+      function addAgentMessage(speaker, message) {
+        const entry = document.createElement("li");
+        const label = document.createElement("strong");
+        label.textContent = speaker;
+        entry.append(label, ` · ${message}`);
+        agentThread.append(entry);
+        return entry;
+      }
+
+      function recordDate(isoDate) {
+        return typeof isoDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(isoDate)
+          ? isoDate.split("-").reverse().join("/")
+          : "fecha sin confirmar";
+      }
+
+      function describeSupplierMatches(suppliers = []) {
+        if (!suppliers.length) return "No pude verificar empresas adjudicatarias para este servicio en los registros consultados.";
+        const entries = suppliers.map((supplier) =>
+          `• ${supplier.razon_social} · ${supplier.descripcion} · importe adjudicado ${money.format(supplier.importe_adjudicado_eur_iva_incluido)} con IVA · ${recordDate(supplier.fecha_adjudicacion)} · registro ${supplier.registration_id}.`);
+        return ["Empresas con adjudicaciones en servicios similares", ...entries,
+          "Son antecedentes públicos. Confirma la disponibilidad y solicita un presupuesto con el mismo alcance."].join("\n");
+      }
+
+      function addAgentSources(entry, result) {
+        const evidence = [...(result.referencias_menor_importe ?? []), ...(result.proveedores ?? [])];
+        const unique = new Map(evidence.map((record) => [record.registration_id, record]));
+        for (const record of unique.values()) {
+          const url = new URL(record.fuente);
+          if (url.origin !== "https://datos.madrid.es") continue;
+          const link = document.createElement("a");
+          link.href = url.href;
+          link.target = "_blank";
+          link.rel = "noreferrer";
+          link.textContent = `CSV oficial · registro ${record.registration_id}`;
+          entry.append(document.createElement("br"), link);
+        }
+      }
+
+      function agentReply(result) {
+        switch (result.tipo) {
+          case "ayuda":
+            return "Puedo estimar el coste, explicar de dónde sale la cifra y proponerte alternativas de alcance cuando reconozca el servicio. Por ejemplo: ¿Cuánto cuesta la limpieza semanal de una oficina?";
+          case "aclaracion":
+            return "¿Qué servicio quieres estimar? Describe el trabajo concreto, por ejemplo, mantenimiento preventivo de climatización de un edificio.";
+          case "coste_produccion_fotografia_ia":
+            return "Quieres calcular cuánto le cuesta al estudio producir fotos con IA. Suma las horas de generación, revisión y retoque y los gastos directos, como licencias, créditos y derechos. Los contratos públicos no indican esos costes internos. ¿Qué cifras quieres usar? Escribe tus datos así: número de fotos, horas a euros por hora y euros en gastos.";
+          case "calculo_produccion_fotografia_ia":
+            return `Con tus datos, el coste directo es de ${money.format(result.total_eur)} en total y ${money.format(result.unidad_eur)} por imagen final. El cálculo incluye las horas y los gastos que indicaste.`;
+          case "coste_produccion":
+            return "Para calcular el coste interno necesito las horas de trabajo, la tarifa y los gastos directos del encargo. ¿Qué trabajo vas a producir y en qué cantidad?";
+          case "aclarar_fotografia_ia":
+            return "Entiendo que te refieres a generar o retocar fotos con IA. ¿Quieres calcular cuánto le cuesta producirlas a tu estudio o cuánto cuesta contratar a un proveedor?";
+          case "fotografia_ia_sin_comparables":
+            return "Entiendo que buscas el precio de contratar fotografía con IA. Los contratos que encontré no son suficientemente comparables para estimarlo. Para pedir presupuestos comparables, indica cuántas imágenes finales necesitas, el nivel de retoque y los derechos de uso.";
+          case "alternativas":
+            return lastAgentEstimate
+              ? describeAgentAlternatives(lastAgentEstimate)
+              : "¿Para qué servicio buscas alternativas? Describe el trabajo que necesitas.";
+          case "proveedores":
+            return lastAgentEstimate
+              ? describeSupplierMatches(lastAgentEstimate.proveedores)
+              : "¿Para qué servicio buscas proveedores? Describe el trabajo que necesitas.";
+          case "fuente":
+            if (!lastAgentEstimate) {
+              return "Las estimaciones usan contratos menores publicados por el Ayuntamiento de Madrid. Describe un servicio para consultar sus comparables.";
+            }
+            if (!lastAgentEstimate.estimacion_disponible) {
+              return "Busqué en los contratos menores del Ayuntamiento de Madrid. Para ese servicio encontré comparables insuficientes para dar una cifra.";
+            }
+            return `La última estimación (${money.format(lastAgentEstimate.importe_estimado_eur)}) es la mediana de ${lastAgentEstimate.numero_comparables} contratos menores comparables publicados por el Ayuntamiento de Madrid.`;
+          case "estimacion": {
+            lastAgentEstimate = result;
+            const message = result.estimacion_disponible
+              ? `Estimo ${money.format(result.importe_estimado_eur)} (IVA incluido), con ${result.numero_comparables} contratos comparables.`
+              : "Encontré comparables insuficientes para estimar el coste.";
+            const estimate = `${message} Herramienta MCP · ${result.herramienta}.`;
+            return [estimate, describeAgentAlternatives(result), describeSupplierMatches(result.proveedores)].join("\n\n");
+          }
+          default:
+            throw new Error("El agente devolvió una respuesta inesperada.");
+        }
+      }
+
+      function describeAgentAlternatives({ alternativas = [], referencias_menor_importe = [] }) {
+        const sections = [];
+        if (referencias_menor_importe.length) {
+          sections.push("Contratos históricos de alcance parecido y menor importe");
+          for (const reference of referencias_menor_importe) {
+            sections.push(`• ${reference.descripcion} · ${money.format(reference.importe_adjudicado_eur_iva_incluido)} con IVA · ${recordDate(reference.fecha_adjudicacion)} · registro ${reference.registration_id}.`);
+          }
+          sections.push("Para confirmar equivalencia, compara tareas, frecuencia, tamaño y duración antes de pedir ofertas.");
+        } else {
+          sections.push("No encontré un contrato de menor importe cuya descripción coincida suficientemente con el alcance pedido.");
+        }
+        if (alternativas.length) {
+          sections.push("Opciones de menor coste estimado con un alcance distinto");
+          for (const option of alternativas) {
+            sections.push(`• ${option.description}. ${option.scope} ${money.format(option.importe_estimado_eur)} con IVA, con ${option.numero_comparables} contratos comparables.`);
+          }
+        }
+        return sections.join("\n");
+      }
+
+      agentForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const field = agentForm.elements.descripcion_servicio;
+        const description = field.value.trim();
+        if (!description) {
+          setStatus(agentStatus, "Escribe una pregunta o describe un servicio.", "error");
+          return;
+        }
+        agentButton.disabled = true;
+        addAgentMessage("Tú", description);
+        setStatus(agentStatus, "Esperando respuesta…", "");
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 125000);
+        try {
+          const response = await fetch(agentEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ descripcion_servicio: description, ...(productionContext ? { contexto: "coste_produccion_fotografia_ia" } : {}) }),
+            signal: controller.signal,
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || `El agente respondió HTTP ${response.status}.`);
+          const entry = addAgentMessage("Agente", agentReply(result));
+          productionContext = ["coste_produccion_fotografia_ia", "calculo_produccion_fotografia_ia"].includes(result.tipo);
+          if (lastAgentEstimate && ["estimacion", "proveedores", "alternativas"].includes(result.tipo)) {
+            addAgentSources(entry, lastAgentEstimate);
+          }
+          setStatus(agentStatus, "", "");
+          if (field.value.trim() === description) field.value = "";
+        } catch (error) {
+          setStatus(agentStatus, error.name === "AbortError"
+            ? "El agente tardó demasiado en responder. Vuelve a intentarlo."
+            : error.message, "error");
+        } finally {
+          window.clearTimeout(timeout);
+          agentButton.disabled = false;
         }
       });
 
