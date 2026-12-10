@@ -1,5 +1,7 @@
 # Demo de Procurement Intelligence
 
+[Ver la demostración en Loom](https://www.loom.com/share/212db585d40e4469a06a95378e4b2d7e)
+
 ## Cómo probarlo
 
 1. Abre [Pregunta al agente en la web](https://procurement-intelligence-ai.vercel.app/#agente) o el [bot de Telegram](https://t.me/sachAgentecomprasbot).
